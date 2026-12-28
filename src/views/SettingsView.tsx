@@ -1,4 +1,4 @@
-import { Building2, Info, Moon, Palette, SlidersHorizontal, Sun } from 'lucide-react';
+import { Building2, ExternalLink, Info, Moon, Palette, ShieldCheck, SlidersHorizontal, Sun } from 'lucide-react';
 import { StdForm } from '../components/StdPicker';
 import { Card } from '../components/ui';
 import { setState, useStore, type State } from '../lib/store';
@@ -9,6 +9,7 @@ export const ThemeSwitch = () => {
   const theme = useStore((s) => s.theme);
   return <div className="grid grid-cols-2 border border-line2" role="group" aria-label="Theme">{([['dark', 'Dark', Moon], ['light', 'Light', Sun]] as const).map(([id, l, I]) => <button key={id} type="button" aria-pressed={theme === id} onClick={() => setState({ theme: id })} className={`flex min-h-11 items-center justify-center gap-2 font-display text-lg font-bold uppercase tracking-wide ${theme === id ? 'bg-asoft text-a' : 'text-mute hover:text-ink'}`}><I size={17} aria-hidden />{l}</button>)}</div>;
 };
+const PRIVACY_URL = 'https://github.com/debjitl45/voltmaster-electrical-app/blob/main/docs/PRIVACY.md';
 const SIZES: [State['size'], string][] = [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']];
 
 export const SettingsView = () => {
@@ -27,9 +28,14 @@ export const SettingsView = () => {
         </div>
         <div className="grid gap-4">
           <Card title="Your details for reports" icon={Building2}><CompanyForm /></Card>
+          <Card title="Privacy" icon={ShieldCheck}>
+            <p className="leading-relaxed text-mute">VoltMaster does not send what you enter to anyone. It has no account, no ads and no tracking. A report leaves your device only when you share it.</p>
+            <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-a underline underline-offset-4">Read the privacy policy<ExternalLink size={16} aria-hidden /></a>
+            <p className="text-sm text-mute">Opens in your browser and needs internet.</p>
+          </Card>
           <Card title="About the data" icon={Info}>
             <div className="grid gap-3 leading-relaxed text-mute">
-              <p>VoltMaster has {TOOLS.length} tools. Everything is stored on this device. Nothing is sent anywhere.</p>
+              <p>VoltMaster has {TOOLS.length} tools: calculations, converters, tables and pinouts.</p>
               <p><strong className="text-ink">Checked against published copies:</strong> NEC table 310.16 with its correction factors; most of NEC 430.250; the IEC cable ratings for methods A1, A2, C, E and F, and B1 and B2 up to 120 mm²; the IEC temperature, grouping and K factors.</p>
               <p><strong className="text-ink">Not yet checked against the standard:</strong> IEC B1 and B2 above 120 mm² and method D1; NEC 430.248, 250.122 and chapter 9; CEC sizes above 2 AWG; busbar ratings; motor efficiency classes and IEC motor currents; wire and conduit diameters; most of the other reference tables and most pinouts. Compare these with your own copy or the maker’s data sheet before you rely on them.</p>
               <p>Use the results to plan and to check your work. The current standard, local rules and a qualified person always have the last word.</p>

@@ -1,7 +1,7 @@
 {
   "name": "voltmaster-electrical-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Electrical calculations, converters, tables and pinouts for electricians, installers and designers. Works offline.",
   "type": "module",
   "scripts": {

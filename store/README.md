@@ -8,6 +8,7 @@
 | App icon | `icon-512.png` |
 | Feature graphic | `feature-1024x500.jpg` |
 | Phone screenshots | `screenshots/` |
+| Tablet screenshots | `tablet-7/` and `tablet-10/` |
 | Privacy policy | https://github.com/debjitl45/voltmaster-electrical-app/blob/main/docs/PRIVACY.md |
 
 ## Suggested form answers
@@ -19,8 +20,9 @@ Check each one before you submit. You are the one declaring them to Google.
 | App access | Everything is available without a login | There are no accounts |
 | Ads | No ads | None in the code |
 | Data safety | Collects no data, shares no data | Nothing is sent to the developer or anyone else |
-| Content rating | Utility or reference app, "no" to every content question | It has only calculations and tables |
-| Target audience | 18 and over | It is a work tool |
+| Content rating | Reference or educational app, "no" to every content question | It has only calculations and tables |
+| Target audience | 13–15, 16–17, and 18 and over | For learners and for work |
 | Government, financial or health app | No | |
-| Category | Tools | |
+| Category | Education | |
+| Countries | All of them, for the closed test and for the public release | |
 | Contact email | Your choice | Google shows it publicly |

@@ -28,7 +28,7 @@ You can delete projects in the app. To delete everything on the device, clear th
 
 ## Children
 
-VoltMaster is a tool for people who do electrical work. It is not aimed at children.
+VoltMaster is an educational and work tool for people aged 13 and over. It is not made for younger children. It does not collect data from anyone, whatever their age.
 
 ## Changes and questions
 
