@@ -1,0 +1,43 @@
+VoltMaster puts 249 electrical tools in your pocket: calculations, converters, reference tables and connector pinouts. It works without internet, has no ads and needs no account.
+
+Made for electricians, installers, designers and students.
+
+CABLES AND POWER
+• Cable sizing together with its breaker
+• Voltage drop, load current and maximum cable length
+• Power, power factor and correction
+• Conduit, trunking and busbars
+
+PROTECTION
+• Short circuit at any point on a line
+• Earthing and RCD checks
+• Breaker trip time, K²S², power loss and cable temperature
+
+MOTORS
+• Current, torque, slip, speed and efficiency
+• Starting methods and terminal connections
+• Three-phase motor on a single-phase supply
+
+ELECTRONICS
+• Resistor, capacitor, inductor and SMD codes
+• LED resistors, dividers, battery life and more
+
+CONVERTERS, TABLES AND PINOUTS
+• AWG, SWG and mm², delta-star, energy, temperature, pressure
+• IP, IK, NEMA and ATEX ratings, earthing systems, symbols, plugs
+• RJ-45, PoE, USB, HDMI, RS-232, Raspberry Pi, OBD II, XLR and more
+
+EVERY CALCULATION SHOWS ITS WORK
+You get the result as you type, a diagram that follows your values, the formula in plain words, the same formula with your numbers, and a real-life example.
+
+REPORTS
+Save calculations to a project and make a PDF with your name, logo and signature lines.
+
+YOUR STANDARD, YOUR SUPPLY
+Choose values based on IEC, CEI, NEC or CEC, and your supply voltage.
+
+EASY TO READ
+Dark mode, a bright mode for sunlight, and larger text sizes.
+
+IMPORTANT
+Use VoltMaster to plan and to check your work. Some table values have not yet been compared with the official standards; the list is in the app under Settings, "About the data". Always follow the current standard, your local rules and the advice of a qualified person. VoltMaster is not affiliated with or endorsed by IEC, CEI, NFPA or CSA.
