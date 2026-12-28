@@ -1,0 +1,74 @@
+# Makes the signed file for Google Play. Run it by hand from the Actions tab.
+# Setup steps: docs/PLAY_STORE.md
+name: Play Store build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version that users see, such as 1.0.0
+        required: true
+        default: 1.0.0
+
+permissions:
+  contents: read
+
+concurrency: play-store
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION_NAME: ${{ inputs.version }}
+      # Google Play needs a higher number every time. The run number always goes up.
+      VERSION_CODE: ${{ github.run_number }}
+      AAB: android/app/build/outputs/bundle/release/app-release.aab
+    steps:
+      - name: Check the version and the secrets
+        env:
+          HAS_KEY: ${{ secrets.UPLOAD_KEY_BASE64 != '' }}
+          HAS_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD != '' }}
+        run: |
+          [[ "$VERSION_NAME" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || { echo "::error::Write the version as numbers and dots, such as 1.0.0"; exit 1; }
+          [[ "$HAS_KEY" == true ]] || { echo "::error::The secret UPLOAD_KEY_BASE64 is missing. See docs/PLAY_STORE.md"; exit 1; }
+          [[ "$HAS_PASSWORD" == true ]] || { echo "::error::The secret UPLOAD_KEY_PASSWORD is missing. See docs/PLAY_STORE.md"; exit 1; }
+
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run android:sync
+
+      # The key is unpacked only now, after every npm step has finished.
+      - name: Build and sign
+        env:
+          UPLOAD_KEY_BASE64: ${{ secrets.UPLOAD_KEY_BASE64 }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          export UPLOAD_KEY_FILE="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$UPLOAD_KEY_FILE"' EXIT
+          base64 --decode --ignore-garbage <<< "$UPLOAD_KEY_BASE64" > "$UPLOAD_KEY_FILE" || true
+          fingerprint() { grep -m1 -oE 'SHA256: [0-9A-F:]+'; }
+          key=$(keytool -list -v -keystore "$UPLOAD_KEY_FILE" -storepass:env UPLOAD_KEY_PASSWORD -alias upload | fingerprint) \
+            || { echo "::error::Could not open the key. Check the file, its password, and that its alias is upload."; exit 1; }
+          (cd android && bash ./gradlew bundleRelease --no-daemon)
+          signed=$(keytool -printcert -jarfile "$AAB" | fingerprint) || { echo "::error::The file is not signed."; exit 1; }
+          [[ "$signed" == "$key" ]] || { echo "::error::The file is signed with a different key."; exit 1; }
+          jarsigner -verify "$AAB" | grep -q 'jar verified' || { echo "::error::The signature is not valid."; exit 1; }
+          echo "Signed version **$VERSION_NAME** (code $VERSION_CODE). Key $key" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: voltmaster-play-store-${{ inputs.version }}-${{ github.run_number }}
+          path: ${{ env.AAB }}
+          if-no-files-found: error
+          retention-days: 30

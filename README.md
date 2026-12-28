@@ -92,7 +92,7 @@ cd android
 ./gradlew assembleDebug
 ```
 
-A Play Store release also needs your own signing key.
+For a signed Google Play file, see [Make a Google Play release](docs/PLAY_STORE.md).
 
 ## How it is built
 
