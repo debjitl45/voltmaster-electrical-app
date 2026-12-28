@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VoltMaster</string>
+    <string name="title_activity_main">VoltMaster</string>
+    <string name="package_name">com.voltmaster.electrical</string>
+    <string name="custom_url_scheme">com.voltmaster.electrical</string>
+</resources>

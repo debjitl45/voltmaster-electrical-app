@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030406" />
+    <meta name="description" content="Electrical calculations, converters, tables and pinouts for electricians, installers and designers. IEC, CEI, NEC and CEC. Works offline." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23090c11'/%3E%3Cpath d='M36 6 14 36h15l-3 22 24-32H34z' fill='%23ffd60a'/%3E%3C/svg%3E" />
+    <title>VoltMaster: Electrical Toolkit</title>
+    <script>
+      // Apply the saved theme before first paint, so light mode never flashes dark.
+      try {
+        var s = JSON.parse(localStorage.getItem('VoltMaster_v1') || '{}');
+        document.documentElement.dataset.theme = s.theme === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
