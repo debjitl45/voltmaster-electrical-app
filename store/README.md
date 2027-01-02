@@ -20,7 +20,7 @@ Check each one before you submit. You are the one declaring them to Google.
 | App access | Everything is available without a login | There are no accounts |
 | Ads | No ads | None in the code |
 | Data safety | Collects no data, shares no data | Nothing is sent to the developer or anyone else |
-| Content rating | Reference or educational app, "no" to every content question | It has only calculations and tables |
+| Content rating | Reference or educational app, "no" to every content question | It has only calculations, tables and equipment guides |
 | Target audience | 13–15, 16–17, and 18 and over | For learners and for work |
 | Government, financial or health app | No | |
 | Category | Education | |

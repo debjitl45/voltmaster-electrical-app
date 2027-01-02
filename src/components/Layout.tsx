@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowLeftRight, Calculator, FileText, House, Moon, Plug, Search, Settings, Sun, Table2, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowLeftRight, Calculator, Factory, FileText, House, Moon, Plug, Search, Settings, Sun, Table2, type LucideIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { back, go } from '../lib/router';
 import { toggleTheme, useStore } from '../lib/store';
@@ -8,6 +8,8 @@ import { StdButton } from './StdPicker';
 import { bindToast } from './ui';
 
 const NAV: [string, string, LucideIcon][] = [['', 'Home', House], ['calc', 'Calculate', Calculator], ['convert', 'Convert', ArrowLeftRight], ['tables', 'Tables', Table2], ['pinouts', 'Pinouts', Plug], ['reports', 'Reports', FileText]];
+/* The phone bar has room for six. There, Industrial opens from Home. */
+const RAIL: typeof NAV = [...NAV.slice(0, 5), ['industrial', 'Industrial', Factory], NAV[5], ['settings', 'Settings', Settings]];
 const Logo = ({ s = 26 }: { s?: number }) => <svg width={s} height={s} viewBox="0 0 64 64" aria-hidden><path d="M38 3 11 37h17l-4 24 29-36H35z" fill="#ffd60a" stroke="#0b0b0d" strokeWidth={2.5} strokeLinejoin="round" /></svg>;
 const Word = () => <span className="font-display text-2xl font-bold tracking-wide">VOLT<span className="text-a">MASTER</span></span>;
 const saved = new Map<string, number>();
@@ -17,6 +19,7 @@ export interface Head { title: string; crumb: string; from: string; right?: Reac
 export const Layout = ({ route, tab, head, children }: { route: string; tab: string; head?: Head; children: ReactNode }) => {
   const main = useRef<HTMLElement>(null);
   const dark = useStore((s) => s.theme === 'dark');
+  const low = tab === 'industrial' ? '' : tab;
   const [msg, setMsg] = useState('');
   useEffect(() => { let t = 0; bindToast((x) => { setMsg(x); window.clearTimeout(t); t = window.setTimeout(() => setMsg(''), 2200); }); return () => window.clearTimeout(t); }, []);
   // Lists come back where you left them. A tool always opens at the top.
@@ -26,7 +29,7 @@ export const Layout = ({ route, tab, head, children }: { route: string; tab: str
       <div className="shell-bg" aria-hidden />
       <aside className="relative z-10 hidden w-[268px] shrink-0 flex-col border-r border-line bg-panel lg:flex">
         <button type="button" onClick={() => go('')} className="flex items-center gap-2.5 px-6 pb-6 pt-7 text-left"><Logo s={30} /><Word /></button>
-        <nav aria-label="Main">{[...NAV, ['settings', 'Settings', Settings] as const].map(([id, l, I]) => <button key={id} type="button" className="rail-item" data-on={tab === id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>{tab === id && <motion.span layoutId="rail" className="rail-lit" />}<I size={19} className="relative shrink-0" aria-hidden /><span className="relative">{l}</span></button>)}</nav>
+        <nav aria-label="Main">{RAIL.map(([id, l, I]) => <button key={id} type="button" className="rail-item" data-on={tab === id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>{tab === id && <motion.span layoutId="rail" className="rail-lit" />}<I size={19} className="relative shrink-0" aria-hidden /><span className="relative">{l}</span></button>)}</nav>
         <div className="mt-auto grid gap-3 p-5"><StdButton className="w-full justify-center !px-2" /><ThemeSwitch /></div>
       </aside>
       <div className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col">
@@ -43,7 +46,7 @@ export const Layout = ({ route, tab, head, children }: { route: string; tab: str
           </div>
         </main>
         <nav aria-label="Main" className="pb-safe grid grid-cols-6 border-t border-line bg-panel lg:hidden">
-          {NAV.map(([id, l, I]) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)} className={`relative flex min-h-[3.6rem] flex-col items-center justify-center gap-1 ${tab === id ? 'text-a' : 'text-dim'}`}>{tab === id && <motion.span layoutId="tab" className="absolute inset-x-2 top-0 h-0.5 bg-a" />}<I size={20} aria-hidden /><span className="tab-label">{l}</span></button>)}
+          {NAV.map(([id, l, I]) => <button key={id} type="button" aria-current={low === id ? 'page' : undefined} onClick={() => go(id)} className={`relative flex min-h-[3.6rem] flex-col items-center justify-center gap-1 ${low === id ? 'text-a' : 'text-dim'}`}>{low === id && <motion.span layoutId="tab" className="absolute inset-x-2 top-0 h-0.5 bg-a" />}<I size={20} aria-hidden /><span className="tab-label">{l}</span></button>)}
         </nav>
         <AnimatePresence>{msg && <motion.div role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute inset-x-0 bottom-20 z-40 mx-auto w-fit max-w-[90%] border border-aline bg-elev px-4 py-2.5 text-center font-semibold shadow-lg lg:bottom-8">{msg}</motion.div>}</AnimatePresence>
       </div>

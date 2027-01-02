@@ -1,18 +1,20 @@
 import { clsx } from 'clsx';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeftRight, Cable, ChevronRight, Cpu, Fan, Plug, ShieldCheck, Star, Table2, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, Cable, ChevronRight, Cpu, Factory, Fan, Plug, ShieldCheck, Star, Table2, X, type LucideIcon } from 'lucide-react';
 import { useEffect, type ComponentProps, type ReactNode } from 'react';
 import { go } from '../lib/router';
 import { toggleFav, useStore } from '../lib/store';
 import { CATS, type Tool } from '../tools';
 import type { Cat } from '../tools/types';
 
-export const ICONS: Record<Cat, LucideIcon> = { main: Cable, protect: ShieldCheck, motor: Fan, electronics: Cpu, convert: ArrowLeftRight, table: Table2, pinout: Plug };
+export const ICONS: Record<Cat, LucideIcon> = { main: Cable, protect: ShieldCheck, motor: Fan, electronics: Cpu, convert: ArrowLeftRight, table: Table2, pinout: Plug, industrial: Factory };
 
 /** Button with a springy press response. */
 export const Tappable = ({ children, ...rest }: ComponentProps<typeof motion.button> & { 'data-accent'?: string; 'data-on'?: boolean }) => (
   <motion.button type="button" whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 520, damping: 30 }} {...rest}>{children}</motion.button>
 );
+/** Capital headings would turn kV into KV, which is wrong. */
+export const kv = (x: string) => x.split(/(kV)/).map((p, i) => (p === 'kV' ? <span key={i} className="normal-case">kV</span> : p));
 export const Chip = ({ on, onClick, children }: { on?: boolean; onClick: () => void; children: ReactNode }) => (
   <Tappable className="chip" data-on={!!on} aria-pressed={!!on} onClick={onClick}>{children}</Tappable>
 );
@@ -20,7 +22,7 @@ export const Card = ({ title, icon: Icon, right, children, className, hud }: { t
   <section className={clsx('card relative p-4 sm:p-5', hud && 'hud', className)}>
     {(title || right) && (
       <div className="mb-3 flex min-h-8 items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-xl font-bold uppercase tracking-wide">{Icon && <Icon size={18} className="shrink-0 text-a" aria-hidden />}{title}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-bold uppercase tracking-wide">{Icon && <Icon size={18} className="shrink-0 text-a" aria-hidden />}<span>{title && kv(title)}</span></h2>
         {right}
       </div>
     )}

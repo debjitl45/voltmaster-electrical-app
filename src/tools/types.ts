@@ -23,7 +23,7 @@ export interface Out { l: string; v: number | string; u?: string; big?: boolean;
 export interface Note { tone: 'ok' | 'warn' | 'bad' | 'info'; x: string }
 export interface Result { out: Out[]; steps?: string[]; notes?: Note[]; error?: string; d?: Vals }
 
-export type Cat = 'main' | 'protect' | 'motor' | 'electronics' | 'convert' | 'table' | 'pinout';
+export type Cat = 'main' | 'protect' | 'motor' | 'electronics' | 'convert' | 'table' | 'pinout' | 'industrial';
 
 export interface Calc {
   id: string;

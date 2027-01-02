@@ -139,6 +139,8 @@
 [data-accent='sky'] { --a: #38bdf8; --a-2: #7dd3fc; --a-soft: rgba(56, 189, 248, 0.13); --a-line: rgba(56, 189, 248, 0.36); }
 [data-accent='orange'] { --a: #fb923c; --a-2: #fdba74; --a-soft: rgba(251, 146, 60, 0.13); --a-line: rgba(251, 146, 60, 0.36); }
 
+[data-accent='lime'] { --a: #a3e635; --a-2: #bef264; --a-soft: rgba(163, 230, 53, 0.12); --a-line: rgba(163, 230, 53, 0.34); }
+
 [data-theme='light'],
 [data-theme='light'] [data-accent='volt'] { --a: #855b00; --a-2: #6b4900; --a-soft: #fff4c2; --a-line: #d6a800; }
 [data-theme='light'] [data-accent='rose'] { --a: #be123c; --a-2: #9f1239; --a-soft: #ffe8ec; --a-line: #f3a3b3; }
@@ -147,6 +149,8 @@
 [data-theme='light'] [data-accent='emerald'] { --a: #047857; --a-2: #065f46; --a-soft: #dcf7ea; --a-line: #7fcfb0; }
 [data-theme='light'] [data-accent='sky'] { --a: #0369a1; --a-2: #075985; --a-soft: #e0f2fe; --a-line: #86c5ea; }
 [data-theme='light'] [data-accent='orange'] { --a: #b0400c; --a-2: #8a330a; --a-soft: #ffecdd; --a-line: #f0ae84; }
+
+[data-theme='light'] [data-accent='lime'] { --a: #3f6212; --a-2: #365314; --a-soft: #ecf8d3; --a-line: #a5c869; }
 
 /* ---------- base ---------- */
 
@@ -543,6 +547,45 @@
 }
 .dg-pulse {
   animation: dgPulse 1.1s ease-in-out infinite;
+}
+
+/* ---------- equipment pictures ---------- */
+
+.plate {
+  background: radial-gradient(120% 90% at 50% 20%, #333c47, #12171d);
+}
+[data-theme='light'] .plate {
+  background: radial-gradient(120% 90% at 50% 20%, #ffffff, #cfd8e1);
+}
+/* Small number, with a larger area to tap. */
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+}
+.pin > span,
+.num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--a);
+  background: var(--elev);
+  color: var(--a);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pin[data-on='true'] > span {
+  background: var(--a);
+  color: var(--bg);
+  transform: scale(1.25);
 }
 
 /* ---------- misc ---------- */

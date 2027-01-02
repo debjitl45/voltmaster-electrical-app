@@ -4,6 +4,7 @@ import { StdButton } from '../components/StdPicker';
 import { Empty, Grid, Heading, ICONS, Tappable } from '../components/ui';
 import { go } from '../lib/router';
 import { useStore } from '../lib/store';
+import { GUIDES } from '../tools/industrial';
 import { CATS, TOOLS, search, toolById, type Tool } from '../tools';
 import type { Cat } from '../tools/types';
 
@@ -22,7 +23,7 @@ export const Home = () => {
     <div>
       <section className="hud card relative !border-aline p-5 sm:p-7">
         <h1 className="text-4xl font-bold uppercase tracking-wide sm:text-5xl">What do you need to work out?</h1>
-        <p className="mt-2 text-mute">{TOOLS.length} tools: calculations, converters, tables and pinouts. All of them work without internet.</p>
+        <p className="mt-2 text-mute">{TOOLS.length} tools: calculations, converters, tables, pinouts and equipment guides. All of them work without internet.</p>
         <div className="relative mt-5">
           <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
           <input ref={box} type="search" enterKeyHint="search" className="field !min-h-14 !pl-12 !pr-12 text-lg [&::-webkit-search-cancel-button]:hidden" placeholder="Cable size, RJ45…" aria-label="Search all tools" value={q} onChange={(e) => type(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && found[0]) go(`t/${found[0].t.id}`); }} />
@@ -35,6 +36,11 @@ export const Home = () => {
       ) : (
         <>
           {fav.length > 0 && <><Heading>Favourites</Heading><Grid xs={pick(fav)} compact /></>}
+          <Tappable data-accent="lime" onClick={() => go('industrial')} className="card card-tap relative mt-4 flex w-full items-center gap-4 overflow-hidden text-left">
+            <span className="plate flex h-28 w-32 shrink-0 items-center justify-center self-stretch sm:w-64"><img src={GUIDES[4].pics[0].src} alt="" className="h-28 w-full object-contain p-1.5" /></span>
+            <span className="min-w-0 flex-1 py-3 pr-4"><span className="block font-display text-xl font-bold uppercase leading-tight tracking-wide sm:text-2xl">Industrial breakers</span><span className="mt-1 block text-sm leading-snug text-mute">MCB, MCCB, MPCB, ELCB, vacuum and SF₆: how to choose, wire, install, test and maintain.</span></span>
+            <ArrowRight size={18} className="mr-4 hidden shrink-0 text-a sm:block" aria-hidden />
+          </Tappable>
           <Heading>Most used</Heading><Grid xs={pick(TOP)} compact />
           {recent.length > 0 && <><Heading>Recent</Heading><Grid xs={pick(recent).slice(0, 6)} compact /></>}
           <Heading>Everything</Heading>
