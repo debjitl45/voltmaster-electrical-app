@@ -19,7 +19,7 @@ export const Industrial = ({ sub }: { sub?: string }) => {
   const shown = GUIDES.filter((g) => !on || g.fit[on][0] !== 'no');
   return (
     <div data-accent="lime">
-      <h1 className="text-4xl font-bold uppercase tracking-wide">Industrial</h1><p className="mt-1 text-mute">Circuit breakers in detail, from 220 V to 33 kV at 50 Hz, and a short look at other plant equipment.</p>
+      <h1 className="text-4xl font-bold uppercase tracking-wide">Industrial</h1><p className="mt-1 text-mute">Circuit breakers in detail, from 220 V to 33 kV at 50 Hz, and other plant equipment.</p>
       <Heading>Circuit breakers</Heading>
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Voltage"><Chip on={!on} onClick={() => go('industrial')}>All voltages</Chip>{VOLTS.map((v) => <Chip key={v} on={on === v} onClick={() => go(`industrial/${encodeURIComponent(v)}`)}>{kv(v)}</Chip>)}</div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -35,7 +35,7 @@ export const Industrial = ({ sub }: { sub?: string }) => {
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">{(['yes', 'some', 'no'] as const).map((f) => <Mark key={f} f={f} label />)}</p>
         <p className="mt-2 text-sm text-dim">220 V covers 220 to 240 V. 440 V covers 400 to 440 V. The printed voltage must be at least your supply voltage.</p>
       </Card></div>
-      <Heading>Other equipment</Heading><p className="-mt-1 mb-3 text-mute">Short overviews only.</p>
+      <Heading>Other equipment</Heading>
       <Grid xs={tools(BRIEFS.map((b) => b.id))} />
     </div>
   );
@@ -106,12 +106,12 @@ export const GuideView = ({ t, start = 'about' }: { t: Guide; start?: PageId }) 
   );
 };
 
-/* ---------- a short overview ---------- */
+/* ---------- other equipment ---------- */
 
 export const BriefView = ({ t }: { t: Brief }) => (
   <div className="grid gap-4">
     <Card hud className="!border-aline"><div className="grid items-center gap-5 sm:grid-cols-[14rem_1fr]"><svg viewBox="0 0 120 84" className="mx-auto w-full max-w-56 text-a" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden dangerouslySetInnerHTML={{ __html: t.svg }} /><Rows xs={t.rows} /></div></Card>
     {t.see && <section><Heading>Work it out</Heading><Grid xs={tools(t.see)} /></section>}
-    <p className="text-sm text-dim">This is a short overview. Only trained people should open or work on this equipment.</p>
+    <p className="text-sm text-dim">Only trained people should open or work on this equipment.</p>
   </div>
 );

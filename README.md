@@ -27,7 +27,7 @@
 | Converters | 37 | AWG and SWG, delta-star, energy, temperature, pressure, Ah and kWh, var and µF, tesla and gauss, rpm |
 | Tables | 63 | cable ratings, tripping curves, TT/TN/IT, IP/IK/NEMA, ATEX, ANSI codes, plugs, symbols, thermocouples |
 | Pinouts | 42 | RJ-45, PoE, USB, HDMI, RS-232, Raspberry Pi, OBD II, XLR, MIDI, trailers, EV connectors |
-| Industrial | 18 | guides for MCB, MCCB, MPCB, ELCB, vacuum and SF₆ breakers; short overviews of transformers, motors, relays and more |
+| Industrial | 18 | guides for MCB, MCCB, MPCB, ELCB, vacuum and SF₆ breakers; transformers, motors, relays and other plant equipment |
 
 Each breaker guide covers 220 V, 440 V, 3.3 kV and 33 kV at 50 Hz, and has pictures with numbered parts, circuit diagrams, installation steps, tests, a maintenance plan and common faults. The pictures are computer-made models, not photos.
 
@@ -62,7 +62,7 @@ The formulas have automated tests, but not every table value has been compared w
 - busbar ratings, motor efficiency classes and IEC motor currents
 - wire and conduit diameters
 - most of the other reference tables and most pinouts
-- Breaker guides: B, C and D trip ranges, motor breaker trip classes, usual current and breaking ranges, low-voltage insulation limits, and the short overviews
+- Breaker guides: B, C and D trip ranges, motor breaker trip classes, usual current and breaking ranges, low-voltage insulation limits, and the other equipment pages
 
 Check these against your own copy of the standard, or the maker's data sheet. The current standard, local rules and a qualified person always have the last word.
 

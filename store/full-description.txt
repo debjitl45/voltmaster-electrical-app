@@ -26,7 +26,7 @@ INDUSTRIAL BREAKERS
 • MCB, MCCB, MPCB, ELCB, vacuum and SF6 breakers, with metal-clad switchgear
 • 220 V, 440 V, 3.3 kV and 33 kV at 50 Hz
 • Pictures with numbered parts, circuit diagrams, installation, testing and maintenance
-• Short overviews of transformers, motors, relays and other plant equipment
+• Transformers, motors, relays and other plant equipment
 
 CONVERTERS, TABLES AND PINOUTS
 • AWG, SWG and mm², delta-star, energy, temperature, pressure
