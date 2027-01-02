@@ -223,7 +223,7 @@ export const transformer: Draw = ({ d }) => (
 export const generator: Draw = () => (
   <Dg h={150} t="Generator feeding running loads and a starting motor">
     <Mot x={60} y={72} r={32} t="G" spin /><W d="M92 72H170M170 30V120M170 30H250M170 72H250M170 120H250" c={L} flow />
-    <Tx x={262} y={35} a="start">Lights and sockets</Tx><Tx x={262} y={77} a="start">Running motors</Tx><Tx x={262} y={118} a="start" b c={BAD}>Largest motor start</Tx><Tx x={262} y={136} a="start" s={13} c={MU}>5 to 8 times its current</Tx>
+    <Tx x={262} y={35} a="start">Lights and sockets</Tx><Tx x={262} y={77} a="start">Running motors</Tx><Tx x={262} y={118} a="start" b c={BAD}>Largest motor start</Tx><Tx x={259} y={136} a="start" s={13} c={MU}>5 to 8 times its current</Tx>
     <Tx x={60} y={134} s={13} c={MU}>covers all three</Tx>
   </Dg>
 );

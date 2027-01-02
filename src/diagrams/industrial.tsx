@@ -1,23 +1,8 @@
 import type { ReactNode } from 'react';
 import { A, Ar, Axes, BAD, BG, Box, Coil, Dg, Dot, E, Gnd, INK, L, L2, L3, LN, MU, Mot, N, OK, Person, Res, SOFT, Tx, W, type Draw } from './kit';
+import { Bv, CERAMIC, CU, Ct, Dash, Kt, Lamp, Meter, Pole, Pt, PTFE, Relay, Say, STEEL, Sw, Tag } from './symbols';
 
-/* Materials look the same in both themes, like the real parts. */
-const CU = '#c98a5b'; const STEEL = '#8f9aa5'; const PTFE = '#e6e9ec'; const CERAMIC = '#d8cdbd';
 
-/** Breaker pole on a vertical wire, 40 high. */
-const Bv = ({ x, y, c = INK, on }: { x: number; y: number; c?: string; on?: boolean }) => (
-  <path d={`M${x} ${y}v10M${x} ${y + 40}v-8l${on ? '0 -22' : '-12 -21'}M${x - 4} ${y + 6}l8 8M${x + 4} ${y + 6}l-8 8`} stroke={c} strokeWidth={2.5} fill="none" strokeLinecap="round" />
-);
-/** Control contact on a vertical wire, 34 high: normally open, or normally closed. */
-const Kt = ({ x, y, nc, c = INK }: { x: number; y: number; nc?: boolean; c?: string }) => (
-  <path d={nc ? `M${x} ${y}v8h9M${x} ${y + 34}v-8l8 -21` : `M${x} ${y}v8M${x} ${y + 34}v-8l-10 -17`} stroke={c} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-);
-/** Thin line from a part to its name. */
-const Pt = ({ x, y, tx, ty, t, a = 'start' }: { x: number; y: number; tx: number; ty: number; t: string; a?: 'start' | 'end' }) => (
-  <g><path d={`M${x} ${y}L${tx + (a === 'start' ? -5 : 5)} ${ty - 4}`} stroke={MU} strokeWidth={1.2} fill="none" /><circle cx={x} cy={y} r={2.5} fill={A} /><Tx x={tx} y={ty} s={13} a={a}>{t}</Tx></g>
-);
-const Tag = ({ x, y, w, t, c = A }: { x: number; y: number; w: number; t: string; c?: string }) => <g><Box x={x - w / 2} y={y - 12} w={w} h={24} c={c} f={SOFT} sw={1.5} /><Tx x={x} y={y + 5} s={13} b>{t}</Tx></g>;
-const Dash = ({ d, c = MU }: { d: string; c?: string }) => <path d={d} stroke={c} strokeWidth={1.8} strokeDasharray="5 5" fill="none" />;
 
 /* ---------- MCB ---------- */
 
@@ -37,7 +22,6 @@ export const mcbinside: Draw = () => (
   </Dg>
 );
 
-const Lamp = ({ x, y }: { x: number; y: number }) => <g><circle cx={x} cy={y} r={17} fill={SOFT} stroke={A} strokeWidth={2.5} /><path d={`M${x - 12} ${y - 12}l24 24M${x + 12} ${y - 12}l-24 24`} stroke={A} strokeWidth={2} /></g>;
 export const mcbways: Draw = () => (
   <Dg h={310} t="MCB circuits for 220 volt single-phase and 440 volt three-phase">
     <Tx x={82} y={20} s={15} b>220 V single-phase</Tx><Tx x={300} y={20} s={15} b>440 V three-phase</Tx><path d="M190 8V300" stroke={LN} strokeWidth={1.5} strokeDasharray="4 6" />
@@ -205,10 +189,6 @@ export const metalclad: Draw = () => (
 
 /* ---------- high-voltage circuits ---------- */
 
-const Ct = ({ x, y }: { x: number; y: number }) => <><circle cx={x} cy={y} r={11} fill="none" stroke={INK} strokeWidth={2.5} /><path d={`M${x - 11} ${y}H${x - 34}`} stroke={MU} strokeWidth={2} /></>;
-const Sw = ({ x, y }: { x: number; y: number }) => <path d={`M${x} ${y}v8M${x - 7} ${y + 8}h14M${x} ${y + 38}v-8l-13 -20`} stroke={INK} strokeWidth={2.5} fill="none" strokeLinecap="round" />;
-const Relay = ({ y, to, t }: { y: number; to: number; t: string }) => <><Box x={12} y={y - 28} w={96} h={56} c={A} /><Tx x={60} y={y - 7} s={13} b>Relay</Tx><Tx x={60} y={y + 13} s={12} c={MU}>{t}</Tx><path d={`M60 ${y - 28}V${to}H132`} stroke={BAD} strokeWidth={2} strokeDasharray="5 5" fill="none" /><Tx x={66} y={to - 6} s={12} a="start" c={BAD}>trip</Tx></>;
-const Say = ({ y, t, s }: { y: number; t: string; s?: string }) => <><Tx x={194} y={y} s={13.5} a="start" b>{t}</Tx>{s && <Tx x={194} y={y + 16} s={12.5} a="start" c={MU}>{s}</Tx>}</>;
 
 export const feeder33kv: Draw = () => (
   <Dg h={448} t="Single-line diagram of a 33 kV feeder to a transformer">
@@ -246,8 +226,6 @@ export const sf6control: Draw = () => <Control gas />;
 
 /* ---------- tests ---------- */
 
-const Pole = ({ x, y, on }: { x: number; y: number; on?: boolean }) => <g><rect x={x - 62} y={y - 24} width={124} height={42} rx={6} fill={SOFT} stroke={LN} strokeWidth={1.5} /><path d={`M${x - 62} ${y}H${x - 26}M${x + 62} ${y}H${x + 26}l${on ? '-52 0' : '-48 -17'}`} stroke={CU} strokeWidth={6} strokeLinecap="round" fill="none" /><Dot x={x - 62} y={y} r={5} c={CU} /><Dot x={x + 62} y={y} r={5} c={CU} /></g>;
-const Meter = ({ x, y, t, s }: { x: number; y: number; t: string; s: string }) => <g><Box x={x - 54} y={y - 21} w={108} h={42} c={A} f={SOFT} r={6} /><Tx x={x} y={y - 2} s={14} b>{t}</Tx><Tx x={x} y={y + 14} s={11.5} c={MU}>{s}</Tx></g>;
 const Tests = ({ hv }: { hv?: boolean }): ReactNode => (
   <Dg h={486} t={hv ? 'How to connect the testers to a high-voltage breaker' : 'How to connect the testers to a low-voltage breaker'}>
     <Tx x={8} y={18} s={14} a="start" b>1. Insulation, all dead</Tx><Pole x={92} y={56} /><Meter x={92} y={118} t="MΩ" s={hv ? '2.5 or 5 kV DC' : '500 or 1000 V DC'} /><W d="M38 118H18V56H30M146 118H166V56H154" c={BAD} w={2} /><Tx x={92} y={156} s={12.5} c={MU}>open: across the gap</Tx>

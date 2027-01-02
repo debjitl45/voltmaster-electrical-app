@@ -4,7 +4,7 @@ import { StdButton } from '../components/StdPicker';
 import { Empty, Grid, Heading, ICONS, Tappable } from '../components/ui';
 import { go } from '../lib/router';
 import { useStore } from '../lib/store';
-import { GUIDES } from '../tools/industrial';
+import { BREAKERS } from '../tools/industrial';
 import { CATS, TOOLS, search, toolById, type Tool } from '../tools';
 import type { Cat } from '../tools/types';
 
@@ -37,8 +37,8 @@ export const Home = () => {
         <>
           {fav.length > 0 && <><Heading>Favourites</Heading><Grid xs={pick(fav)} compact /></>}
           <Tappable data-accent="lime" onClick={() => go('industrial')} className="card card-tap relative mt-4 flex w-full items-center gap-4 overflow-hidden text-left">
-            <span className="plate flex h-28 w-32 shrink-0 items-center justify-center self-stretch sm:w-64"><img src={GUIDES[4].pics[0].src} alt="" className="h-28 w-full object-contain p-1.5" /></span>
-            <span className="min-w-0 flex-1 py-3 pr-4"><span className="block font-display text-xl font-bold uppercase leading-tight tracking-wide sm:text-2xl">Industrial breakers</span><span className="mt-1 block text-sm leading-snug text-mute">MCB, MCCB, MPCB, ELCB, vacuum and SF₆: how to choose, wire, install, test and maintain.</span></span>
+            <span className="plate flex h-28 w-32 shrink-0 items-center justify-center self-stretch sm:w-64"><img src={BREAKERS[4].pics[0].src} alt="" className="h-28 w-full object-contain p-1.5" /></span>
+            <span className="min-w-0 flex-1 py-3 pr-4"><span className="block font-display text-xl font-bold uppercase leading-tight tracking-wide sm:text-2xl">Industrial</span><span className="mt-1 block text-sm leading-snug text-mute">Breakers, transformers, motors, drives, relays and more: circuits, installation, tests, maintenance, safety.</span></span>
             <ArrowRight size={18} className="mr-4 hidden shrink-0 text-a sm:block" aria-hidden />
           </Tappable>
           <Heading>Most used</Heading><Grid xs={pick(TOP)} compact />

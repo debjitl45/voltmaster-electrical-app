@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { equipment } from './equipment.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /* ---------- materials ---------- */
@@ -124,13 +125,15 @@ const models = {
 };
 const y3 = (q, x) => (q < x - 1 ? 3.4 : q > x + 1 ? 0.7 : 2.1);
 
+Object.assign(models, equipment({ T, M, add, rb, cy, tube, prof, face, tx, screw, rail, H, mat: { PL, PL2, DK, BK, CU, AG, ST, ZN, GREY, RED, GRN, YEL, BLU, EPOXY, PORC } }));
+
 /* ---------- render: average many frames with moving lights, for soft shade ---------- */
 window.shoot = async (name, w, h, N = 200) => {
-  const { g, cam, at, fov, pts } = models[name]();
+  const { g, cam, at, fov, pts, floor, back = -0.85 } = models[name]();
   const r = new T.WebGLRenderer({ antialias: false, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(w, h); r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.NoToneMapping;
   const s = new T.Scene(); s.add(g); const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; s.environmentIntensity = 0.42;
   const box = new T.Box3().setFromObject(g); const c = box.getCenter(new T.Vector3()); const R = box.getSize(new T.Vector3()).length() / 2;
-  const floorY = ['vcb', 'sf6', 'panel'].includes(name) ? 0 : null; const fl = new T.Mesh(new T.PlaneGeometry(R * 8, R * 8), new T.ShadowMaterial({ opacity: 0.5 })); fl.receiveShadow = true; if (floorY !== null) { fl.rotation.x = -H; fl.position.y = 0; } else fl.position.z = -0.85; s.add(fl);
+  const floorY = floor || ['vcb', 'sf6', 'panel'].includes(name) ? 0 : null; const fl = new T.Mesh(new T.PlaneGeometry(R * 8, R * 8), new T.ShadowMaterial({ opacity: 0.5 })); fl.receiveShadow = true; if (floorY !== null) { fl.rotation.x = -H; fl.position.y = 0; } else fl.position.z = back; s.add(fl);
   const camera = new T.PerspectiveCamera(fov, w / h, 0.5, 500); camera.position.set(...cam); camera.lookAt(...at); camera.updateMatrixWorld();
   const mk = (i) => { const l = new T.DirectionalLight('#ffffff', i); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); Object.assign(l.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.1, far: R * 6 }); l.shadow.bias = -0.0006; l.shadow.normalBias = R * 0.0012; l.target.position.copy(c); s.add(l, l.target); return l; };
   const key = mk(2.1); const dome = mk(1.9); const kd = new T.Vector3(...(floorY === null ? [-0.55, 0.9, 1.2] : [cam[0] > 0 ? 0.35 : -0.6, 1.25, 0.95])).normalize();

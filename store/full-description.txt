@@ -1,4 +1,4 @@
-VoltMaster puts 267 electrical tools in your pocket: calculations, converters, reference tables, connector pinouts and breaker guides. It works without internet, has no ads and needs no account.
+VoltMaster puts 267 electrical tools in your pocket: calculations, converters, reference tables, connector pinouts and equipment guides. It works without internet, has no ads and needs no account.
 
 Made for electricians, installers, designers and students.
 
@@ -22,11 +22,11 @@ ELECTRONICS
 • Resistor, capacitor, inductor and SMD codes
 • LED resistors, dividers, battery life and more
 
-INDUSTRIAL BREAKERS
+INDUSTRIAL EQUIPMENT, 18 GUIDES
 • MCB, MCCB, MPCB, ELCB, vacuum and SF6 breakers, with metal-clad switchgear
 • 220 V, 440 V, 3.3 kV and 33 kV at 50 Hz
-• Pictures with numbered parts, circuit diagrams, installation, testing and maintenance
-• Transformers, motors, relays and other plant equipment
+• Transformers, motors, MCC, contactors, drives, isolators, CT and VT, relays, surge arresters, capacitor banks, generators and batteries
+• Pictures with numbered parts, circuit diagrams, installation, tests, maintenance, safety and protection
 
 CONVERTERS, TABLES AND PINOUTS
 • AWG, SWG and mm², delta-star, energy, temperature, pressure

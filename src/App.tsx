@@ -8,7 +8,7 @@ import { CATS, toolById } from './tools';
 import { CalcView } from './views/CalcView';
 import { ConvView } from './views/ConvView';
 import { Home } from './views/Home';
-import { BriefView, GuideView, Industrial } from './views/IndustrialView';
+import { GuideView, Industrial } from './views/IndustrialView';
 import { ListView } from './views/ListView';
 import { PinoutView } from './views/PinoutView';
 import { ProjectView, Reports } from './views/Reports';
@@ -44,7 +44,7 @@ export const App = () => {
     const c = CATS[x.t.cat];
     tab = c.page;
     head = { title: x.t.name, crumb: c.name, from: c.page === 'calc' ? `calc/${x.t.cat}` : c.page, accent: c.accent, right: <FavBtn id={x.t.id} /> };
-    view = <><p className="mb-4 text-mute">{x.t.blurb}</p>{x.kind === 'calc' ? <CalcView t={x.t} /> : x.kind === 'conv' ? <ConvView t={x.t} /> : x.kind === 'table' ? <TableView t={x.t} /> : x.kind === 'guide' ? <GuideView key={x.t.id} t={x.t} /> : x.kind === 'brief' ? <BriefView t={x.t} /> : <PinoutView t={x.t} />}</>;
+    view = <><p className="mb-4 text-mute">{x.t.blurb}</p>{x.kind === 'calc' ? <CalcView t={x.t} /> : x.kind === 'conv' ? <ConvView t={x.t} /> : x.kind === 'table' ? <TableView t={x.t} /> : x.kind === 'guide' ? <GuideView key={x.t.id} t={x.t} /> : <PinoutView t={x.t} />}</>;
   } else if (page === '') view = <Home />;
   else if (['calc', 'convert', 'tables', 'pinouts'].includes(page)) view = <ListView key={page} page={page} sub={rest[0]} />;
   else if (page === 'industrial') view = <Industrial sub={rest[0]} />;

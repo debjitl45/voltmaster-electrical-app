@@ -16,5 +16,5 @@ export default defineConfig({
     // Optional jsPDF helpers for HTML and SVG input. The reports never use them.
     alias: { html2canvas: stub, dompurify: stub, canvg: stub },
   },
-  build: { chunkSizeWarningLimit: 4000 },
+  build: { chunkSizeWarningLimit: 5000 },
 });

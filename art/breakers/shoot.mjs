@@ -1,6 +1,7 @@
 import puppeteer from 'puppeteer-core'; import fs from 'node:fs'; const [, , js, out, profile, n, ...names] = process.argv;
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: profile, args: ['--no-first-run', '--ignore-gpu-blocklist'] });
-const SZ = { mcb: [1120, 800], elcb: [1120, 800], mccb: [960, 1040], mpcb: [800, 1120], vcb: [1120, 960], sf6: [1000, 1120], panel: [1160, 960] };
+const SZ = { mcb: [1120, 800], elcb: [1120, 800], mccb: [960, 1040], mpcb: [800, 1120], vcb: [1120, 960], sf6: [1000, 1120], panel: [1160, 960],
+  transformer: [1120, 1040], motor: [1120, 860], mcc: [1160, 980], contactor: [840, 1120], drive: [1060, 1120], isolator: [1120, 1060], ctvt: [1160, 840], relay: [1080, 960], arrester: [1080, 1100], capacitor: [940, 1100], generator: [1200, 840], battery: [1160, 840] };
 try { const meta = fs.existsSync(out + '/pts.json') ? JSON.parse(fs.readFileSync(out + '/pts.json')) : {};
   await Promise.all(names.map(async (k) => { const t = Date.now(); const p = await b.newPage(); p.on('pageerror', (e) => console.log(k, 'ERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log(k, m.text())); await p.goto('about:blank'); await p.addScriptTag({ path: js }); const r = await p.evaluate((a, w, h, c) => window.shoot(a, w, h, c), k, ...SZ[k], Number(n)); fs.writeFileSync(`${out}/${k}.webp`, Buffer.from(r.img, 'base64')); meta[k] = { size: SZ[k], ...r.pts }; console.log(k, Math.round(r.img.length * 0.75 / 1024) + ' kB', Date.now() - t + ' ms'); await p.close(); }));
   fs.writeFileSync(out + '/pts.json', JSON.stringify(meta, null, 1));

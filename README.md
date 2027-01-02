@@ -1,6 +1,6 @@
 # ⚡ VoltMaster
 
-**Electrical calculations, converters, tables, pinouts and breaker guides for electricians, installers and designers.**
+**Electrical calculations, converters, tables, pinouts and equipment guides for electricians, installers and designers.**
 
 267 tools in one app. It works without internet, on a phone or a computer, in dark or light mode.
 
@@ -27,9 +27,9 @@
 | Converters | 37 | AWG and SWG, delta-star, energy, temperature, pressure, Ah and kWh, var and µF, tesla and gauss, rpm |
 | Tables | 63 | cable ratings, tripping curves, TT/TN/IT, IP/IK/NEMA, ATEX, ANSI codes, plugs, symbols, thermocouples |
 | Pinouts | 42 | RJ-45, PoE, USB, HDMI, RS-232, Raspberry Pi, OBD II, XLR, MIDI, trailers, EV connectors |
-| Industrial | 18 | guides for MCB, MCCB, MPCB, ELCB, vacuum and SF₆ breakers; transformers, motors, relays and other plant equipment |
+| Industrial | 18 | guides for MCB, MCCB, MPCB, ELCB, vacuum and SF₆ breakers; transformer, motor, MCC, contactor, drive, isolator, CT and VT, relay, surge arrester, capacitor bank, generator, battery |
 
-Each breaker guide covers 220 V, 440 V, 3.3 kV and 33 kV at 50 Hz, and has pictures with numbered parts, circuit diagrams, installation steps, tests, a maintenance plan and common faults. The pictures are computer-made models, not photos.
+Each industrial guide covers 220 V, 440 V, 3.3 kV and 33 kV at 50 Hz, and has a picture with numbered parts, circuit diagrams, installation steps, tests, a maintenance plan, common faults, safety rules and the protection system. The pictures are computer-made models, not photos.
 
 Every calculation shows:
 
@@ -54,6 +54,7 @@ The formulas have automated tests, but not every table value has been compared w
 - IEC temperature, ground, grouping and K factors
 - CEC table 2 from 14 to 2 AWG
 - Breaker guides: insulation levels and trip coil limits (IS/IEC 62271-1), MCCB trip limits (IS/IEC 60947-2), ELCB trip times (IS 12640-1), MCB overload limits (IEC 60898-1), and example values from two ABB manuals
+- Equipment guides: care plans for transformers and motors (IS 10028-3, IS 900), oil strength (IS 1866), relay curves, the five safety rules, contactor coil limits, waiting time and insulation test of an ABB drive, discharge rule for capacitors, generator test runs, battery charging voltages
 
 **Not compared yet**
 - IEC methods B1 and B2 above 120 mm², and method D1
@@ -62,7 +63,8 @@ The formulas have automated tests, but not every table value has been compared w
 - busbar ratings, motor efficiency classes and IEC motor currents
 - wire and conduit diameters
 - most of the other reference tables and most pinouts
-- Breaker guides: B, C and D trip ranges, motor breaker trip classes, usual current and breaking ranges, low-voltage insulation limits, and the other equipment pages
+- Breaker guides: B, C and D trip ranges, motor breaker trip classes, usual current and breaking ranges, and low-voltage insulation limits
+- Equipment guides: the 0.3 s time step between relays, capacitor fuses and harmonics limits, placing of surge arresters, engine and first-aid advice, and values marked as usual or typical
 
 Check these against your own copy of the standard, or the maker's data sheet. The current standard, local rules and a qualified person always have the last word.
 
@@ -109,7 +111,7 @@ React, TypeScript, Vite, Tailwind CSS and Capacitor. Each tool is a plain object
 | `src/data` | the standards' tables |
 | `src/engine` | cable sizing |
 | `src/diagrams` | the drawings |
-| `art/breakers` | the 3D models behind the breaker pictures |
+| `art/breakers` | the 3D models behind the breaker and equipment pictures |
 | `src/report` | the PDF report |
 | `tests` | tests for formulas, tables, drawings and PDFs |
 
